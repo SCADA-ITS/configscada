@@ -1,12 +1,18 @@
-// Uncomment following line for groovy file
 package config.groovy.backoffice.backoffice.trigger;
-// or Uncomment following line for java file
-//package com.revenga.rits.front.openits.backoffice.groovy.trigger;
 
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
+
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
+import org.springframework.web.context.support.WebApplicationContextUtils;
 
 import com.revenga.rits.front.openits.backoffice.groovy.AbstractBackOfficeTrigger;
+import com.revenga.rits.front.openits.model.UserSessionUI;
+import com.revenga.rits.front.openits.service.user.SessionService;
 
 public class IncidentOperatorTrigger extends AbstractBackOfficeTrigger {
 
@@ -15,201 +21,81 @@ public class IncidentOperatorTrigger extends AbstractBackOfficeTrigger {
 	}
 
 	@Override
-	public boolean onBeforeInsert() throws Exception {
-
-		fillOperatorInRow();
-
-		return true;
-	}
-
-	@Override
 	public boolean onAfterInsert() throws Exception {
-
 		fillOperatorInDatabase();
-
-		return true;
-	}
-
-	@Override
-	public boolean onBeforeUpdate() throws Exception {
-
-		fillOperatorInRow();
-
 		return true;
 	}
 
 	@Override
 	public boolean onAfterUpdate() throws Exception {
-
 		fillOperatorInDatabase();
-
 		return true;
 	}
 
-	private void fillOperatorInRow() throws Exception {
-
-		if (this.newRow == null) {
-			return;
-		}
-
-		String currentOperator = getFieldValue(this.newRow, "operator");
-
-		if (currentOperator != null && !currentOperator.trim().isEmpty()) {
-			return;
-		}
-
-		String operator = getLastConnectedUser();
-
-		if (operator != null && !operator.trim().isEmpty()) {
-			setFieldValue(this.newRow, "operator", operator);
-		}
-	}
-
 	private void fillOperatorInDatabase() throws Exception {
-
-		Long incidentId = getIncidentId();
-
+		Long incidentId = this.id;
+		if (incidentId == null && this.newRow != null) {
+			String rowId = getFieldValue(this.newRow, "id");
+			if (rowId != null && !rowId.trim().isEmpty()) {
+				incidentId = Long.valueOf(rowId.trim());
+			}
+		}
 		if (incidentId == null) {
 			return;
 		}
 
-		String currentOperator = getCurrentIncidentOperator(incidentId);
-
-		if (currentOperator != null && !currentOperator.trim().isEmpty()) {
+		String operator = getCurrentSessionUser();
+		if (operator == null) {
 			return;
 		}
 
-		String operator = getLastConnectedUser();
-
-		if (operator == null || operator.trim().isEmpty()) {
-			return;
-		}
-
-		updateIncidentOperator(incidentId, operator);
-	}
-
-	private Long getIncidentId() throws Exception {
-
-		if (this.id != null) {
-			return this.id;
-		}
-
-		if (this.newRow != null) {
-
-			String rowId = getFieldValue(this.newRow, "id");
-
-			if (rowId != null && !rowId.trim().isEmpty()) {
-				return Long.valueOf(rowId);
-			}
-		}
-
-		if (this.oldRow != null) {
-
-			String rowId = getFieldValue(this.oldRow, "id");
-
-			if (rowId != null && !rowId.trim().isEmpty()) {
-				return Long.valueOf(rowId);
-			}
-		}
-
-		return null;
-	}
-
-	private String getLastConnectedUser() throws Exception {
-
-		final String qry =
-			"SELECT user_name " +
-			"  FROM hist.audit_users " +
-			" WHERE user_name IS NOT NULL " +
-			" ORDER BY time_stamp DESC " +
-			" LIMIT 1";
-
-		PreparedStatement stmt = null;
-		ResultSet rs = null;
-
-		try {
-
-			stmt = this.conn.prepareStatement(qry);
-			rs = stmt.executeQuery();
-
-			if (rs.next()) {
-				return rs.getString("user_name");
-			}
-
-			return null;
-		}
-		finally {
-
-			if (rs != null) {
-				rs.close();
-			}
-
-			if (stmt != null) {
-				stmt.close();
-			}
-		}
-	}
-
-	private String getCurrentIncidentOperator(Long incidentId) throws Exception {
-
 		final String qry = String.format(
-			"SELECT operator " +
-			"  FROM %s.incidents " +
-			" WHERE id = ?",
+			"UPDATE %s.incidents SET operator = ? " +
+			"WHERE id = ? AND NULLIF(BTRIM(operator), '') IS NULL",
 			this.backOffice.getSchema()
 		);
 
-		PreparedStatement stmt = null;
-		ResultSet rs = null;
-
+		PreparedStatement stmt = this.conn.prepareStatement(qry);
 		try {
-
-			stmt = this.conn.prepareStatement(qry);
-			stmt.setLong(1, incidentId);
-
-			rs = stmt.executeQuery();
-
-			if (rs.next()) {
-				return rs.getString("operator");
-			}
-
-			return null;
-		}
-		finally {
-
-			if (rs != null) {
-				rs.close();
-			}
-
-			if (stmt != null) {
-				stmt.close();
-			}
-		}
-	}
-
-	private void updateIncidentOperator(Long incidentId, String operator) throws Exception {
-
-		final String qry = String.format(
-			"UPDATE %s.incidents " +
-			"   SET operator = ? " +
-			" WHERE id = ?",
-			this.backOffice.getSchema()
-		);
-
-		PreparedStatement stmt = null;
-
-		try {
-
-			stmt = this.conn.prepareStatement(qry);
 			stmt.setString(1, operator);
 			stmt.setLong(2, incidentId);
-			stmt.executeUpdate();
-		}
-		finally {
-
-			if (stmt != null) {
-				stmt.close();
+			if (stmt.executeUpdate() == 1 && this.newRow != null) {
+				setFieldValue(this.newRow, "operator", operator);
 			}
 		}
+		finally {
+			stmt.close();
+		}
+	}
+
+	private String getCurrentSessionUser() {
+		RequestAttributes attributes = RequestContextHolder.getRequestAttributes();
+		if (!(attributes instanceof ServletRequestAttributes)) {
+			return null;
+		}
+
+		HttpServletRequest request = ((ServletRequestAttributes) attributes).getRequest();
+		HttpSession httpSession = request.getSession(false);
+		if (httpSession == null) {
+			return null;
+		}
+
+		SessionService sessionService = WebApplicationContextUtils
+			.getRequiredWebApplicationContext(request.getServletContext())
+			.getBean(SessionService.class);
+		UserSessionUI userSession = sessionService.getSession(httpSession.getId());
+
+		if (userSession == null
+				|| !UserSessionUI.AUTHORIZED.equals(userSession.getAccess())
+				|| userSession.getUser() == null) {
+			return null;
+		}
+
+		Object userName = userSession.getUser().get(UserSessionUI.USER_FIELD_USER);
+		if (userName == null || userName.toString().trim().isEmpty()) {
+			return null;
+		}
+
+		return userName.toString();
 	}
 }
