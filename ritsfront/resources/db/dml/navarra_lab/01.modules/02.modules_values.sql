@@ -29,6 +29,9 @@ INSERT INTO ui.module_values(module_id, module_param_id, value) VALUES
 (1951, 13, '1'),
 (1951, 14, 'e112_all_ext_entities_with_values'),
 
+(1952, 13, '1'),
+(1952, 14, 'audenasa_all_ext_entities_with_values'),
+
 (7001, 13, '1'), 
 (7001, 14, 'e112_resources_ext_entities_with_values'),
 

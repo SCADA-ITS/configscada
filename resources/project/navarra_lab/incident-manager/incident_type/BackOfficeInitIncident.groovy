@@ -95,6 +95,7 @@ class BackOfficeInitIncident {
 
     private String createInsertStatement(ImsIncidentReport incidentReport) {
         String incidentReportId = null;
+        String incidentReportAlias = null;
         String detectionType;
         String incidentType = null;
         String incidentSubType = null;
@@ -108,6 +109,7 @@ class BackOfficeInitIncident {
 
         if (incidentReport != null && incidentReport.getId() != null) {
             incidentReportId = String.valueOf(incidentReport.getId());
+            incidentReportAlias = incidentReport.getAlias();
 
             List<ImsIncidentReportAlarm> incidentAlarms =
                     IncidentEntitiesManager.getInstance().getIncidentAlarmsByIncidentReport(incidentReport.getId());
@@ -162,6 +164,7 @@ class BackOfficeInitIncident {
 
         List<ColumnValuePair> values = List.of(
                 new ColumnValuePair("incident_report_id", incidentReportId),
+                new ColumnValuePair("incident_report_alias", incidentReportAlias),
                 new ColumnValuePair("incident_type", incidentType),
                 new ColumnValuePair("incident_sub_type", incidentSubType),
                 new ColumnValuePair("level", level),

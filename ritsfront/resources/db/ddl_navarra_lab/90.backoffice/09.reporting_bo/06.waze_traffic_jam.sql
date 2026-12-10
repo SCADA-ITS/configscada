@@ -1,79 +1,64 @@
 DO $do$
 BEGIN
-  -- Verifica si el TABLESPACE existe
+  -- Verifica si el TABLESPACE y las tablas de historial existen
   IF (EXISTS (SELECT 1 FROM pg_tablespace WHERE spcname = 'tbs_controltrafico_reporting_bo') AND
-  	  EXISTS (SELECT 1 FROM pg_tables WHERE schemaname = 'hist' AND tablename = 'ext_entities')) THEN
-
-    -- Cargar la extensión `tablefunc` si no está ya instalada
+      EXISTS (SELECT 1 FROM pg_tables WHERE schemaname = 'hist' AND tablename = 'ext_entities')) THEN
     CREATE EXTENSION IF NOT EXISTS tablefunc;
+    EXECUTE $view$
+-- Name: waze_traffic_jam_ext_entities_with_values; Type: VIEW; Schema: reporting_bo; Owner: -
+--
 
-    -- Crear o reemplazar la vista
-    EXECUTE '
-    CREATE OR REPLACE VIEW reporting_bo.waze_traffic_jam_ext_entities_with_values AS
-    SELECT 
-        e.uid as id,
-		''ExtEntity:'' || e.ext_entity_id AS ext_entity_id,
-		e.last_update as fecha_actualizacion,
-        case
-        	when e.ext_entity_subtype_id = 8001 then ''(0) Libre''
-        	when e.ext_entity_subtype_id = 8002 then ''(1) Velocidad moderada''
-        	when e.ext_entity_subtype_id = 8003 then ''(2) Muy lenta''
-        	when e.ext_entity_subtype_id = 8004 then ''(3) Paradas intermitentes''
-        	when e.ext_entity_subtype_id = 8005 then ''(4) Paradas prolongadas''
-        	when e.ext_entity_subtype_id = 8006 then ''(5) Detenida''
-        	ELSE e.status::varchar
-        end as circulacion,
-        COALESCE(e.alias, ''-'') AS calle,
-		e.coordinates::json->0->>1 AS latitud,
-        e.coordinates::json->0->>0 AS longitud,
-        pv.param_5 AS ciudad,
-        pv.param_6 AS pais,
-        TO_TIMESTAMP(pv.param_1::BIGINT / 1000) AS fecha_publicacion,
-        pv.param_2 AS velocidad_km_h,
-        pv.param_3 AS distancia_m,
-        pv.param_4 AS retraso_s,
-        COALESCE(pv.param_7, ''-'') AS comienzo,
-        COALESCE(pv.param_8, ''-'') AS fin,
-        CASE 
-            WHEN e.status = ''CREATED'' THEN ''ACTIVA''
-            WHEN e.status = ''DELETED'' THEN ''FINALIZADA''
-            WHEN e.status = ''UPDATED'' THEN ''ACTIVA''
-            ELSE e.status::varchar
+CREATE OR REPLACE VIEW reporting_bo.waze_traffic_jam_ext_entities_with_values AS
+ SELECT e.uid AS id,
+    ('ExtEntity:'::text || e.ext_entity_id) AS ext_entity_id,
+    e.last_update AS fecha_actualizacion,
+        CASE
+            WHEN (e.ext_entity_subtype_id = 8001) THEN '(0) Libre'::character varying
+            WHEN (e.ext_entity_subtype_id = 8002) THEN '(1) Velocidad moderada'::character varying
+            WHEN (e.ext_entity_subtype_id = 8003) THEN '(2) Muy lenta'::character varying
+            WHEN (e.ext_entity_subtype_id = 8004) THEN '(3) Paradas intermitentes'::character varying
+            WHEN (e.ext_entity_subtype_id = 8005) THEN '(4) Paradas prolongadas'::character varying
+            WHEN (e.ext_entity_subtype_id = 8006) THEN '(5) Detenida'::character varying
+            ELSE (e.status)::character varying
+        END AS circulacion,
+    COALESCE(e.alias, '-'::character varying) AS calle,
+    (((e.coordinates)::json -> 0) ->> 1) AS latitud,
+    (((e.coordinates)::json -> 0) ->> 0) AS longitud,
+    pv.valores[5] AS ciudad,
+    pv.valores[6] AS pais,
+    to_timestamp((((pv.valores[1])::bigint / 1000))::double precision) AS fecha_publicacion,
+    pv.valores[2] AS velocidad_km_h,
+    pv.valores[3] AS distancia_m,
+    pv.valores[4] AS retraso_s,
+    COALESCE(pv.valores[7], '-'::character varying) AS comienzo,
+    COALESCE(pv.valores[8], '-'::character varying) AS fin,
+        CASE
+            WHEN (e.status = 'CREATED'::public.ext_entity_status) THEN 'ACTIVA'::character varying
+            WHEN (e.status = 'DELETED'::public.ext_entity_status) THEN 'FINALIZADA'::character varying
+            WHEN (e.status = 'UPDATED'::public.ext_entity_status) THEN 'ACTIVA'::character varying
+            ELSE (e.status)::character varying
         END AS estado,
-	    CASE 
-	        WHEN e.status = ''DELETED'' THEN e.last_update
-	        ELSE NULL
-	    END AS fecha_finalizacion
-    FROM 
-        (SELECT DISTINCT ON (ext_entity_id) *
-         FROM hist.ext_entities
-         WHERE ext_entity_type_id IN (8)
-         ORDER BY ext_entity_id, created_at DESC) AS e
-    LEFT JOIN 
-        crosstab(
-            $$SELECT 
-                ext_entity_id, 
-                ext_entity_type_param_id, 
-                value
-            FROM 
-                hist.ext_entity_values
-            ORDER BY 
-                ext_entity_id, 
-                created_at desc,
-                ext_entity_type_param_id$$
-        ) AS pv (
-            ext_entity_id int8,
-            param_1 varchar,
-            param_2 varchar,
-            param_3 varchar,
-            param_4 varchar,
-            param_5 varchar,
-            param_6 varchar,
-            param_7 varchar,
-            param_8 varchar
-        )
-    ON 
-        e.ext_entity_id = pv.ext_entity_id
-    ';
+        CASE
+            WHEN (e.status = 'DELETED'::public.ext_entity_status) THEN e.last_update
+            ELSE NULL::timestamp with time zone
+        END AS fecha_finalizacion
+   FROM ((( SELECT ent.ext_entity_id,
+            max(ent.created_at) AS created_at
+           FROM hist.ext_entities ent
+          WHERE (ent.ext_entity_type_id = 8)
+          GROUP BY ent.ext_entity_id) ultima
+     JOIN hist.ext_entities e ON (((e.ext_entity_id = ultima.ext_entity_id) AND (e.created_at = ultima.created_at))))
+     LEFT JOIN LATERAL ( SELECT array_agg(p.value ORDER BY p.created_at DESC, p.ext_entity_type_param_id) AS valores
+           FROM ( SELECT v.value,
+                    v.created_at,
+                    v.ext_entity_type_param_id
+                   FROM hist.ext_entity_values v
+                  WHERE (v.ext_entity_id = e.ext_entity_id)
+                  ORDER BY v.created_at DESC, v.ext_entity_type_param_id
+                 LIMIT 8) p) pv ON (true));
+
+
+--
+    $view$;
   END IF;
 END $do$;

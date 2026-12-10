@@ -286,4 +286,41 @@ true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 		]
 	} 
 }',
+true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+
+-- Tipo 10 = incidencias activas de Audenasa
+-- clientId y clientSecret se dejan vacíos en el repositorio; se deben configurar por entorno.
+(10, 'Audenasa', 'Incidencias activas de Audenasa', 'Audenasa', 'Incidencias activas de Audenasa', false, '0 0/1 * * * ? *',
+'{
+	"host": "https://app-ccacc-navarra-westeu-01.azurewebsites.net",
+	"clientId": "",
+	"clientSecret": "",
+	"extEntityParamsMapping": [
+		{"field": "tipoEvento", "extEntityTypeParamId": "ExtEntityTypeParam:10:1"},
+		{"field": "fechaInicio", "extEntityTypeParamId": "ExtEntityTypeParam:10:2"},
+		{"field": "carretera", "extEntityTypeParamId": "ExtEntityTypeParam:10:3"},
+		{"field": "afecciones", "extEntityTypeParamId": "ExtEntityTypeParam:10:4"},
+		{"field": "ubicacionInicio.pk", "extEntityTypeParamId": "ExtEntityTypeParam:10:5"},
+		{"field": "ubicacionInicio.metros", "extEntityTypeParamId": "ExtEntityTypeParam:10:6"},
+		{"field": "ubicacionInicio.latitud", "extEntityTypeParamId": "ExtEntityTypeParam:10:7"},
+		{"field": "ubicacionInicio.longitud", "extEntityTypeParamId": "ExtEntityTypeParam:10:8"},
+		{"field": "ubicacionInicio.sentido", "extEntityTypeParamId": "ExtEntityTypeParam:10:9"},
+		{"field": "ubicacionFin.pk", "extEntityTypeParamId": "ExtEntityTypeParam:10:10"},
+		{"field": "ubicacionFin.metros", "extEntityTypeParamId": "ExtEntityTypeParam:10:11"},
+		{"field": "ubicacionFin.latitud", "extEntityTypeParamId": "ExtEntityTypeParam:10:12"},
+		{"field": "ubicacionFin.longitud", "extEntityTypeParamId": "ExtEntityTypeParam:10:13"},
+		{"field": "ubicacionFin.sentido", "extEntityTypeParamId": "ExtEntityTypeParam:10:14"}
+	],
+	"extEntitySubtypes": {
+		"field": "tipoEvento",
+		"mapping": [
+			{"extEntitySubtypeId": "ExtEntitySubtype:10001", "value": "Accidente"},
+			{"extEntitySubtypeId": "ExtEntitySubtype:10002", "value": "Animal"},
+			{"extEntitySubtypeId": "ExtEntitySubtype:10003", "value": "Vertido"},
+			{"extEntitySubtypeId": "ExtEntitySubtype:10004", "value": "Objeto"},
+			{"extEntitySubtypeId": "ExtEntitySubtype:10005", "value": "Vehículo Parado"},
+			{"extEntitySubtypeId": "ExtEntitySubtype:10006", "value": "Obra"}
+		]
+	}
+}',
 true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

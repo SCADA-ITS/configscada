@@ -126,24 +126,28 @@ INSERT INTO ui.map_ext_entities (id, default_graphic_icon_id, default_module_act
 	'[
 		{ 
 			"extEntityTypeId": "ExtEntityType:1",
+			"graphicIconId": 10001,
 			"visible": true,
 			"enabled": true,
 			"animate": false
 		},
 		{ 
 			"extEntityTypeId": "ExtEntityType:4",
+			"graphicIconId": 10001,
 			"visible": true,
 			"enabled": true,
 			"animate": false
 		},
 		{ 
 			"extEntityTypeId": "ExtEntityType:7",
+			"graphicIconId": 10001,
 			"visible": true,
 			"enabled": true,
 			"animate": false
 		},
 		{ 
 			"extEntityTypeId": "ExtEntityType:8",
+			"graphicIconId": 10001,
 			"visible": true,
 			"enabled": true,
 			"animate": false

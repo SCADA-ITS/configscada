@@ -21,9 +21,10 @@ INSERT INTO static.transit_type_params (transit_type_id, transit_type_param_id, 
 (1, 14, 2, null, 'Corrected factor', 'Corrected factor', 'LBL_TRANSIT_PARAM_CORRECTED_FACTOR', 'LBL_TRANSIT_PARAM_CORRECTED_FACTOR_DESC', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (1, 15, 2, null, 'Vehicle limitation speed', 'Vehicle limitation speed', 'LBL_TRANSIT_PARAM_VEHICLE_LIMITATION_SPEED', 'LBL_TRANSIT_PARAM_VEHICLE_LIMITATION_SPEED_DESC', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (1, 16, 2, null, 'Judicial Process', 'Judicial Process', 'LBL_TRANSIT_PARAM_JUDICIAL_PROCESS', 'LBL_TRANSIT_PARAM_JUDICIAL_PROCESS_DESC', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-(1, 17, 2, null, 'Vehicle Observations', 'Vehicle Observations', 'LBL_TRANSIT_PARAM_OBSERVATIONS', 'LBL_TRANSIT_PARAM_OBSERVATIONS_DESC', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-(1, 18, 2, null, 'Infraction Observations', 'Infraction Observations', 'LBL_TRANSIT_PARAM_OBSERVATIONS', 'LBL_TRANSIT_PARAM_OBSERVATIONS_DESC', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-(1, 19, 2, null, 'OCR Plate', 'OCR Plate', 'LBL_TRANSIT_OCR_PLATE', 'LBL_TRANSIT_OCR_PLATE_DESC', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+(1, 17, 2, null, 'Vehicle Observations', 'Vehicle Observations', 'LBL_TRANSIT_PARAM_OBSERVATIONS', 'LBL_TRANSIT_PARAM_VEHICLE_LIMITATION_SPEED_DESC', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(1, 18, 2, null, 'Infraction Observations', 'Infraction Observations', 'LBL_TRANSIT_PARAM_OBSERVATIONS', 'LBL_TRANSIT_PARAM_VEHICLE_LIMITATION_SPEED_DESC', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(1, 19, 2, null, 'OCR Plate', 'OCR Plate', 'LBL_TRANSIT_OCR_PLATE', 'LBL_TRANSIT_OCR_PLATE_DESC', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(1, 20, 2, null, 'Foreign Plate', 'Foreign Plate', 'LBL_TRANSIT_FOREIGN_PLATE', 'LBL_TRANSIT_FOREIGN_PLATE_DESC', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- static.transit_type_state_transitions
 INSERT INTO static.transit_type_state_transitions (transit_type_id,parent_transit_state_id,child_transit_state_id,auto,groovy_file,enabled,visible,created_at,updated_at) VALUES
@@ -37,13 +38,14 @@ INSERT INTO static.transit_type_state_transitions (transit_type_id,parent_transi
 (1,3,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
 
 --Vehicle data
-(1,4,3,true,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Check lists
+(1,4,3,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Check lists
 
 
 --Pending dispatch
 (1,5,6,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Propose for sanction
 (1,5,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
 (1,5,9,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Failed
+(1,5,13,false,null,true,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 
 --Propose for sanction
 (1,6,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
@@ -54,7 +56,6 @@ INSERT INTO static.transit_type_state_transitions (transit_type_id,parent_transi
 (1,7,8,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Archived    
 
 --Failed
-(1,9,3,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --In Review
 (1,9,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
 
 --Checklists
@@ -64,7 +65,9 @@ INSERT INTO static.transit_type_state_transitions (transit_type_id,parent_transi
 
 --Black list
 (1,12,6,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Propose for sanction
-(1,12,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP); --Discarded
+(1,12,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
+(1,13,3,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+(1,13,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP); --Discarded
 
 -- static.vehicle_classes 
 INSERT INTO static.vehicle_classes (vehicle_class_id,alias,label_alias,enabled,visible,created_at,updated_at) VALUES
@@ -77,4 +80,11 @@ INSERT INTO conf.element_transit_types (element_type_id, element_id, transit_typ
 (99, 2, 1, null, true, true, CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 (99, 3, 1, null, true, true, CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 (99, 4, 1, null, true, true, CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-(99, 5, 1, null, true, true, CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+(99, 5, 1, null, true, true, CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+(99, 8, 1, null, true, true, CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+(99, 9, 1, null, true, true, CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+(99, 10, 1, null, true, true, CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+(99, 11, 1, null, true, true, CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+(99, 12, 1, null, true, true, CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+(99, 13, 1, null, true, true, CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+(99, 14, 1, null, true, true, CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);

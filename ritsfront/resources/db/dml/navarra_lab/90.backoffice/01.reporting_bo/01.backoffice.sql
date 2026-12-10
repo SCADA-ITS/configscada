@@ -181,10 +181,13 @@ BEGIN
 			'SELECT 
 				* 
 			FROM 
-				reporting_bo.waze_traffic_jam_ext_entities_with_values
+			reporting_bo.waze_traffic_jam_ext_entities_with_values
 			ORDER BY fecha_publicacion DESC
 			FETCH FIRST 1000 ROWS ONLY'
-			, 4006, '{"mapLauncherModuleAction": 200006, "mapLauncherModuleActionViewType": 1,  "autorefresh": 300, "autorefreshMin": 60}');			
+			, 4006, '{"mapLauncherModuleAction": 200006, "mapLauncherModuleActionViewType": 1,  "autorefresh": 300, "autorefreshMin": 60}'),
+		(7, 'audenasa_all_ext_entities_with_values', 'LBL_EXT_ENTITY_AUDENASA', 'LBL_EXT_ENTITY_AUDENASA_SINGULAR', 'LBL_EXT_ENTITY_AUDENASA_DESCRIPTION', NULL, false, false,
+			'SELECT id, ext_entity_id, fecha_actualizacion, fecha_inicio, tipo_evento, titulo, carretera, localizacion, afecciones, pk_inicio, metros_inicio, sentido_inicio, pk_fin, metros_fin, sentido_fin, estado, latitud, longitud FROM reporting_bo.audenasa_ext_entities_with_values ORDER BY fecha_inicio DESC NULLS LAST, fecha_actualizacion DESC FETCH FIRST 1000 ROWS ONLY',
+			4007, '{"mapLauncherModuleAction": 200006, "mapLauncherModuleActionViewType": 1, "autorefresh": 300, "autorefreshMin": 60}');
 			
 	INSERT INTO reporting_bo.sg_metadata_columns (id, sg_metadata_table_id, column_name, "label", label_description, needs_translation, metadata, ref_view_column_id) VALUES
 		(0101, 1, 'id', 'LBL_EXT_ENTITY_C4_COLUMN_ID', NULL, true, '{"position": 1, "editable": false, "refName": true}', NULL),
@@ -260,6 +263,24 @@ BEGIN
 		(0813, 6, 'fecha_finalizacion', 'fecha_finalizacion', NULL, true, '{"position": 13, "editable": false}', NULL),
 		(0814, 6, 'latitud', 'latitud', NULL, true, '{"position": 14, "editable": false}', NULL),
 		(0815, 6, 'longitud', 'longitud', NULL, true, '{"position": 15, "editable": false}', NULL),
-		(0816, 6, 'ext_entity_id', NULL, NULL, false, '{ "mappableFieldId": true, "tableVisible": false, "formVisible": false, "searchVisible": false }', NULL);
+		(0816, 6, 'ext_entity_id', NULL, NULL, false, '{ "mappableFieldId": true, "tableVisible": false, "formVisible": false, "searchVisible": false }', NULL),
+		(0817, 7, 'id', 'ID', NULL, true, '{"position": 1, "editable": false, "refName": true}', NULL),
+		(0818, 7, 'fecha_inicio', 'Fecha de inicio', NULL, true, '{"position": 2, "editable": false}', NULL),
+		(0819, 7, 'tipo_evento', 'Tipo de evento', NULL, true, '{"position": 3, "editable": false}', NULL),
+		(0820, 7, 'titulo', 'Título', NULL, true, '{"position": 4, "editable": false}', NULL),
+		(0821, 7, 'carretera', 'Carretera', NULL, true, '{"position": 5, "editable": false}', NULL),
+		(0822, 7, 'localizacion', 'Localización', NULL, true, '{"position": 6, "editable": false}', NULL),
+		(0823, 7, 'afecciones', 'Afecciones', NULL, true, '{"position": 7, "editable": false}', NULL),
+		(0824, 7, 'pk_inicio', 'PK inicio', NULL, true, '{"position": 8, "editable": false}', NULL),
+		(0825, 7, 'metros_inicio', 'Metros inicio', NULL, true, '{"position": 9, "editable": false}', NULL),
+		(0826, 7, 'sentido_inicio', 'Sentido inicio', NULL, true, '{"position": 10, "editable": false}', NULL),
+		(0827, 7, 'pk_fin', 'PK fin', NULL, true, '{"position": 11, "editable": false}', NULL),
+		(0828, 7, 'metros_fin', 'Metros fin', NULL, true, '{"position": 12, "editable": false}', NULL),
+		(0829, 7, 'sentido_fin', 'Sentido fin', NULL, true, '{"position": 13, "editable": false}', NULL),
+		(0830, 7, 'estado', 'Estado', NULL, true, '{"position": 14, "editable": false}', NULL),
+		(0831, 7, 'fecha_actualizacion', 'Fecha de actualización', NULL, true, '{"position": 15, "editable": false}', NULL),
+		(0832, 7, 'latitud', 'Latitud', NULL, true, '{"position": 16, "editable": false}', NULL),
+		(0833, 7, 'longitud', 'Longitud', NULL, true, '{"position": 17, "editable": false}', NULL),
+		(0834, 7, 'ext_entity_id', NULL, NULL, false, '{ "mappableFieldId": true, "tableVisible": false, "formVisible": false, "searchVisible": false }', NULL);
   END IF;
 END $$;

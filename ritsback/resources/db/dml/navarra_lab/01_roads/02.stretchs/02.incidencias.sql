@@ -654,4 +654,4 @@ INSERT INTO conf.stretchs (stretch_id, stretch_type_id, alias, description, pk_i
 (656, 2, 'PA-35', 'Creciente', 0, 0, 62496707630, 626, 1, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (657, 2, 'PA-35', 'Decreciente', 0, 0, 62496707630, 626, 2, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (658, 2, 'PA-36', 'Ambos sentidos', 0, 0, 62496807630, 627, 3, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-(659, 2, 'APR-15', 'Ambos sentidos', 1, 112, 84679907630, 628, 1, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+(659, 2, 'AP-15-R', 'Ambos sentidos', 1, 112, 84679907630, 628, 1, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

@@ -49,7 +49,7 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 ('ElementType:71', 30, '102602'),
 ('ElementType:71', 71, '[71]'),
 
-('ElementType:90', 72, 'true'),
+('ElementType:90', 72, 'false'),
 
 ('ElementType:98', 72, 'true'),
 
@@ -69,17 +69,21 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 ('ExtEntityType:4', 64, '["ExtEntityTypeParam:4:1","ExtEntityTypeParam:4:2","ExtEntityTypeParam:4:5"]'),
 ('ExtEntityType:4', 65, '#8c7461'),
 
-('ExtEntityType:7', 63, 'waze.png'),
+('ExtEntityType:7', 63, 'waze_legacy.png'),
 ('ExtEntityType:7', 64, '["ExtEntityTypeParam:7:7","ExtEntityTypeParam:7:8"]'),
 ('ExtEntityType:7', 65, '#6eabd9'),
 
-('ExtEntityType:8', 63, 'waze.png'),
+('ExtEntityType:8', 63, 'waze_legacy.png'),
 ('ExtEntityType:8', 64, '["ExtEntityTypeParam:8:2","ExtEntityTypeParam:8:3","ExtEntityTypeParam:8:5"]'),
 ('ExtEntityType:8', 65, '#d96e6e'),
 
-('ExtEntityType:9', 63, 'waze.png'),
+('ExtEntityType:9', 63, 'waze_legacy.png'),
 ('ExtEntityType:9', 64, '["ExtEntityTypeParam:9:1","ExtEntityTypeParam:9:2"]'),
 ('ExtEntityType:9', 65, '#d96e6e'),
+
+('ExtEntityType:10', 63, 'audenasa_tree_violet.png'),
+('ExtEntityType:10', 64, '["ExtEntityTypeParam:10:5","ExtEntityTypeParam:10:10","ExtEntityTypeParam:10:1","ExtEntityTypeParam:10:4","ExtEntityTypeParam:10:9"]'),
+('ExtEntityType:10', 65, '#d96e6e'),
 
 ('ExtEntitySubtype:1001', 66, 'obras_blanco.png'),
 ('ExtEntitySubtype:1001', 70, '
@@ -159,136 +163,136 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 ('ExtEntitySubtype:4004', 66, 'varios_112.png'),
 ('ExtEntitySubtype:4004', 70, 'varios_112.png'),
 
-('ExtEntitySubtype:7001', 66, 'waze_accident.png'),
-('ExtEntitySubtype:7001', 70, 'waze_accident.png'),
+('ExtEntitySubtype:7001', 66, 'waze_accident_legacy.png'),
+('ExtEntitySubtype:7001', 70, 'waze_accident_legacy.png'),
 
-('ExtEntitySubtype:7002', 66, 'waze_accident.png'),
-('ExtEntitySubtype:7002', 70, 'waze_accident.png'),
+('ExtEntitySubtype:7002', 66, 'waze_accident_legacy.png'),
+('ExtEntitySubtype:7002', 70, 'waze_accident_legacy.png'),
 
-('ExtEntitySubtype:7003', 66, 'waze.png'),
-('ExtEntitySubtype:7003', 70, 'waze.png'),
+('ExtEntitySubtype:7003', 66, 'waze_legacy.png'),
+('ExtEntitySubtype:7003', 70, 'waze_legacy.png'),
 
-('ExtEntitySubtype:7004', 66, 'waze.png'),
-('ExtEntitySubtype:7004', 70, 'waze.png'),
+('ExtEntitySubtype:7004', 66, 'waze_legacy.png'),
+('ExtEntitySubtype:7004', 70, 'waze_legacy.png'),
 
-('ExtEntitySubtype:7005', 66, 'waze.png'),
-('ExtEntitySubtype:7005', 70, 'waze.png'),
+('ExtEntitySubtype:7005', 66, 'waze_legacy.png'),
+('ExtEntitySubtype:7005', 70, 'waze_legacy.png'),
 
-('ExtEntitySubtype:7006', 66, 'waze.png'),
-('ExtEntitySubtype:7006', 70, 'waze.png'),
+('ExtEntitySubtype:7006', 66, 'waze_legacy.png'),
+('ExtEntitySubtype:7006', 70, 'waze_legacy.png'),
 
-('ExtEntitySubtype:7007', 66, 'waze_traffic_hazard.png'),
-('ExtEntitySubtype:7007', 70, 'waze_traffic_hazard.png'),
+('ExtEntitySubtype:7007', 66, 'waze_traffic_hazard_legacy.png'),
+('ExtEntitySubtype:7007', 70, 'waze_traffic_hazard_legacy.png'),
 
-('ExtEntitySubtype:7008', 66, 'waze_traffic_hazard.png'),
-('ExtEntitySubtype:7008', 70, 'waze_traffic_hazard.png'),
+('ExtEntitySubtype:7008', 66, 'waze_traffic_hazard_legacy.png'),
+('ExtEntitySubtype:7008', 70, 'waze_traffic_hazard_legacy.png'),
 
-('ExtEntitySubtype:7009', 66, 'waze_weather_hazard.png'),
-('ExtEntitySubtype:7009', 70, 'waze_weather_hazard.png'),
+('ExtEntitySubtype:7009', 66, 'waze_weather_hazard_legacy.png'),
+('ExtEntitySubtype:7009', 70, 'waze_weather_hazard_legacy.png'),
 
-('ExtEntitySubtype:7010', 66, 'waze_traffic_hazard.png'),
-('ExtEntitySubtype:7010', 70, 'waze_traffic_hazard.png'),
+('ExtEntitySubtype:7010', 66, 'waze_traffic_hazard_legacy.png'),
+('ExtEntitySubtype:7010', 70, 'waze_traffic_hazard_legacy.png'),
 
-('ExtEntitySubtype:7011', 66, 'waze_traffic_hazard.png'),
-('ExtEntitySubtype:7011', 70, 'waze_traffic_hazard.png'),
+('ExtEntitySubtype:7011', 66, 'waze_traffic_hazard_legacy.png'),
+('ExtEntitySubtype:7011', 70, 'waze_traffic_hazard_legacy.png'),
 
-('ExtEntitySubtype:7012', 66, 'waze_traffic_hazard.png'),
-('ExtEntitySubtype:7012', 70, 'waze_traffic_hazard.png'),
+('ExtEntitySubtype:7012', 66, 'waze_traffic_hazard_legacy.png'),
+('ExtEntitySubtype:7012', 70, 'waze_traffic_hazard_legacy.png'),
 
-('ExtEntitySubtype:7013', 66, 'waze_traffic_hazard.png'),
-('ExtEntitySubtype:7013', 70, 'waze_traffic_hazard.png'),
+('ExtEntitySubtype:7013', 66, 'waze_traffic_hazard_legacy.png'),
+('ExtEntitySubtype:7013', 70, 'waze_traffic_hazard_legacy.png'),
 
-('ExtEntitySubtype:7014', 66, 'waze_traffic_hazard.png'),
-('ExtEntitySubtype:7014', 70, 'waze_traffic_hazard.png'),
+('ExtEntitySubtype:7014', 66, 'waze_traffic_hazard_legacy.png'),
+('ExtEntitySubtype:7014', 70, 'waze_traffic_hazard_legacy.png'),
 
-('ExtEntitySubtype:7015', 66, 'waze_traffic_hazard.png'),
-('ExtEntitySubtype:7015', 70, 'waze_traffic_hazard.png'),
+('ExtEntitySubtype:7015', 66, 'waze_traffic_hazard_legacy.png'),
+('ExtEntitySubtype:7015', 70, 'waze_traffic_hazard_legacy.png'),
 
-('ExtEntitySubtype:7016', 66, 'waze_weather_hazard.png'),
-('ExtEntitySubtype:7016', 70, 'waze_weather_hazard.png'),
+('ExtEntitySubtype:7016', 66, 'waze_weather_hazard_legacy.png'),
+('ExtEntitySubtype:7016', 70, 'waze_weather_hazard_legacy.png'),
 
-('ExtEntitySubtype:7017', 66, 'waze_weather_hazard.png'),
-('ExtEntitySubtype:7017', 70, 'waze_weather_hazard.png'),
+('ExtEntitySubtype:7017', 66, 'waze_weather_hazard_legacy.png'),
+('ExtEntitySubtype:7017', 70, 'waze_weather_hazard_legacy.png'),
 
-('ExtEntitySubtype:7018', 66, 'waze_weather_hazard.png'),
-('ExtEntitySubtype:7018', 70, 'waze_weather_hazard.png'),
+('ExtEntitySubtype:7018', 66, 'waze_weather_hazard_legacy.png'),
+('ExtEntitySubtype:7018', 70, 'waze_weather_hazard_legacy.png'),
 
-('ExtEntitySubtype:7019', 66, 'waze_weather_hazard.png'),
-('ExtEntitySubtype:7019', 70, 'waze_weather_hazard.png'),
+('ExtEntitySubtype:7019', 66, 'waze_weather_hazard_legacy.png'),
+('ExtEntitySubtype:7019', 70, 'waze_weather_hazard_legacy.png'),
 
-('ExtEntitySubtype:7020', 66, 'waze_weather_hazard.png'),
-('ExtEntitySubtype:7020', 70, 'waze_weather_hazard.png'),
+('ExtEntitySubtype:7020', 66, 'waze_weather_hazard_legacy.png'),
+('ExtEntitySubtype:7020', 70, 'waze_weather_hazard_legacy.png'),
 
-('ExtEntitySubtype:7021', 66, 'waze_weather_hazard.png'),
-('ExtEntitySubtype:7021', 70, 'waze_weather_hazard.png'),
+('ExtEntitySubtype:7021', 66, 'waze_weather_hazard_legacy.png'),
+('ExtEntitySubtype:7021', 70, 'waze_weather_hazard_legacy.png'),
 
-('ExtEntitySubtype:7022', 66, 'waze_weather_hazard.png'),
-('ExtEntitySubtype:7022', 70, 'waze_weather_hazard.png'),
+('ExtEntitySubtype:7022', 66, 'waze_weather_hazard_legacy.png'),
+('ExtEntitySubtype:7022', 70, 'waze_weather_hazard_legacy.png'),
 
-('ExtEntitySubtype:7023', 66, 'waze_weather_hazard.png'),
-('ExtEntitySubtype:7023', 70, 'waze_weather_hazard.png'),
+('ExtEntitySubtype:7023', 66, 'waze_weather_hazard_legacy.png'),
+('ExtEntitySubtype:7023', 70, 'waze_weather_hazard_legacy.png'),
 
-('ExtEntitySubtype:7024', 66, 'waze_weather_hazard.png'),
-('ExtEntitySubtype:7024', 70, 'waze_weather_hazard.png'),
+('ExtEntitySubtype:7024', 66, 'waze_weather_hazard_legacy.png'),
+('ExtEntitySubtype:7024', 70, 'waze_weather_hazard_legacy.png'),
 
-('ExtEntitySubtype:7025', 66, 'waze_weather_hazard.png'),
-('ExtEntitySubtype:7025', 70, 'waze_weather_hazard.png'),
+('ExtEntitySubtype:7025', 66, 'waze_weather_hazard_legacy.png'),
+('ExtEntitySubtype:7025', 70, 'waze_weather_hazard_legacy.png'),
 
-('ExtEntitySubtype:7026', 66, 'waze_closed_road.png'),
-('ExtEntitySubtype:7026', 70, 'waze_closed_road.png'),
+('ExtEntitySubtype:7026', 66, 'waze_closed_road_legacy.png'),
+('ExtEntitySubtype:7026', 70, 'waze_closed_road_legacy.png'),
 
-('ExtEntitySubtype:7027', 66, 'waze_traffic_hazard.png'),
-('ExtEntitySubtype:7027', 70, 'waze_traffic_hazard.png'),
+('ExtEntitySubtype:7027', 66, 'waze_traffic_hazard_legacy.png'),
+('ExtEntitySubtype:7027', 70, 'waze_traffic_hazard_legacy.png'),
 
-('ExtEntitySubtype:7028', 66, 'waze_traffic_hazard.png'),
-('ExtEntitySubtype:7028', 70, 'waze_traffic_hazard.png'),
+('ExtEntitySubtype:7028', 66, 'waze_traffic_hazard_legacy.png'),
+('ExtEntitySubtype:7028', 70, 'waze_traffic_hazard_legacy.png'),
 
-('ExtEntitySubtype:7029', 66, 'waze_construction.png'),
-('ExtEntitySubtype:7029', 70, 'waze_construction.png'),
+('ExtEntitySubtype:7029', 66, 'waze_construction_legacy.png'),
+('ExtEntitySubtype:7029', 70, 'waze_construction_legacy.png'),
 
-('ExtEntitySubtype:7030', 66, 'waze_traffic_hazard.png'),
-('ExtEntitySubtype:7030', 70, 'waze_traffic_hazard.png'),
+('ExtEntitySubtype:7030', 66, 'waze_traffic_hazard_legacy.png'),
+('ExtEntitySubtype:7030', 70, 'waze_traffic_hazard_legacy.png'),
 
-('ExtEntitySubtype:7031', 66, 'waze_traffic_hazard.png'),
-('ExtEntitySubtype:7031', 70, 'waze_traffic_hazard.png'),
+('ExtEntitySubtype:7031', 66, 'waze_traffic_hazard_legacy.png'),
+('ExtEntitySubtype:7031', 70, 'waze_traffic_hazard_legacy.png'),
 
-('ExtEntitySubtype:7032', 66, 'waze.png'),
-('ExtEntitySubtype:7032', 70, 'waze.png'),
+('ExtEntitySubtype:7032', 66, 'waze_legacy.png'),
+('ExtEntitySubtype:7032', 70, 'waze_legacy.png'),
 
-('ExtEntitySubtype:7033', 66, 'waze_construction.png'),
-('ExtEntitySubtype:7033', 70, 'waze_construction.png'),
+('ExtEntitySubtype:7033', 66, 'waze_construction_legacy.png'),
+('ExtEntitySubtype:7033', 70, 'waze_construction_legacy.png'),
 
-('ExtEntitySubtype:7034', 66, 'waze_closed_road.png'),
-('ExtEntitySubtype:7034', 70, 'waze_closed_road.png'),
+('ExtEntitySubtype:7034', 66, 'waze_closed_road_legacy.png'),
+('ExtEntitySubtype:7034', 70, 'waze_closed_road_legacy.png'),
 
-('ExtEntitySubtype:7035', 66, 'waze_closed_road.png'),
-('ExtEntitySubtype:7035', 70, 'waze_closed_road.png'),
+('ExtEntitySubtype:7035', 66, 'waze_closed_road_legacy.png'),
+('ExtEntitySubtype:7035', 70, 'waze_closed_road_legacy.png'),
 
-('ExtEntitySubtype:7036', 66, 'waze_closed_road.png'),
-('ExtEntitySubtype:7036', 70, 'waze_closed_road.png'),
+('ExtEntitySubtype:7036', 66, 'waze_closed_road_legacy.png'),
+('ExtEntitySubtype:7036', 70, 'waze_closed_road_legacy.png'),
 
-('ExtEntitySubtype:8001', 66, 'waze_trafficjam_0.png'),
-('ExtEntitySubtype:8001', 70, 'waze_trafficjam_0.png'),
+('ExtEntitySubtype:8001', 66, 'waze_trafficjam_0_legacy.png'),
+('ExtEntitySubtype:8001', 70, 'waze_trafficjam_0_legacy.png'),
 ('ExtEntitySubtype:8001', 73, '#6FFF00'),
 
-('ExtEntitySubtype:8002', 66, 'waze_trafficjam_1.png'),
-('ExtEntitySubtype:8002', 70, 'waze_trafficjam_1.png'),
+('ExtEntitySubtype:8002', 66, 'waze_trafficjam_1_legacy.png'),
+('ExtEntitySubtype:8002', 70, 'waze_trafficjam_1_legacy.png'),
 ('ExtEntitySubtype:8002', 73, '#E5FB6B'),
 
-('ExtEntitySubtype:8003', 66, 'waze_trafficjam_2.png'),
-('ExtEntitySubtype:8003', 70, 'waze_trafficjam_2.png'),
+('ExtEntitySubtype:8003', 66, 'waze_trafficjam_2_legacy.png'),
+('ExtEntitySubtype:8003', 70, 'waze_trafficjam_2_legacy.png'),
 ('ExtEntitySubtype:8003', 73, '#FFBC00'),
 
-('ExtEntitySubtype:8004', 66, 'waze_trafficjam_3.png'),
-('ExtEntitySubtype:8004', 70, 'waze_trafficjam_3.png'),
+('ExtEntitySubtype:8004', 66, 'waze_trafficjam_3_legacy.png'),
+('ExtEntitySubtype:8004', 70, 'waze_trafficjam_3_legacy.png'),
 ('ExtEntitySubtype:8004', 73, '#FF8000'),
 
-('ExtEntitySubtype:8005', 66, 'waze_trafficjam_4.png'),
-('ExtEntitySubtype:8005', 70, 'waze_trafficjam_4.png'),
+('ExtEntitySubtype:8005', 66, 'waze_trafficjam_4_legacy.png'),
+('ExtEntitySubtype:8005', 70, 'waze_trafficjam_4_legacy.png'),
 ('ExtEntitySubtype:8005', 73, '#FF0000'),
 
-('ExtEntitySubtype:8006', 66, 'waze_trafficjam_5.png'),
-('ExtEntitySubtype:8006', 70, 'waze_trafficjam_5.png'),
+('ExtEntitySubtype:8006', 66, 'waze_trafficjam_5_legacy.png'),
+('ExtEntitySubtype:8006', 70, 'waze_trafficjam_5_legacy.png'),
 ('ExtEntitySubtype:8006', 73, '#4E0E00'),
 
 ('ExtEntitySubtype:9001', 73, '#6FFF00'),
@@ -297,6 +301,19 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 ('ExtEntitySubtype:9004', 73, '#FF8000'),
 ('ExtEntitySubtype:9005', 73, '#FF0000'),
 ('ExtEntitySubtype:9006', 73, '#4E0E00'),
+
+('ExtEntitySubtype:10001', 66, 'audenasa_tree_accidente_violet.png'),
+('ExtEntitySubtype:10001', 70, 'audenasa_accidente_violet.png'),
+('ExtEntitySubtype:10002', 66, 'audenasa_tree_animal_violet.png'),
+('ExtEntitySubtype:10002', 70, 'audenasa_animal_violet.png'),
+('ExtEntitySubtype:10003', 66, 'audenasa_tree_vertido_violet.png'),
+('ExtEntitySubtype:10003', 70, 'audenasa_vertido_violet.png'),
+('ExtEntitySubtype:10004', 66, 'audenasa_tree_objeto_violet.png'),
+('ExtEntitySubtype:10004', 70, 'audenasa_objeto_violet.png'),
+('ExtEntitySubtype:10005', 66, 'audenasa_tree_vehiculo_parado_violet.png'),
+('ExtEntitySubtype:10005', 70, 'audenasa_vehiculo_parado_violet.png'),
+('ExtEntitySubtype:10006', 66, 'audenasa_tree_obra_violet.png'),
+('ExtEntitySubtype:10006', 70, 'audenasa_obra_violet.png'),
 
 ('RoadImpact:100', 81, '#00FF00'),
 ('RoadImpact:200', 81, '#FFFF00'),
@@ -318,6 +335,7 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 ('TransitState:10', 78, 'transit_state/CL.png'),
 ('TransitState:11', 78, 'transit_state/WL.png'),
 ('TransitState:12', 78, 'transit_state/BL.png'),
+('TransitState:13', 78, 'transit_state/FL.png'),
 
 ('TransitState:1', 79, '#6C757D'),
 ('TransitState:2', 79, '#17A2B8'),
@@ -331,6 +349,7 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 ('TransitState:10', 79, '#FF0A87'),
 ('TransitState:11', 79, '#FFFFFF'),
 ('TransitState:12', 79, '#000000'),
+('TransitState:13', 79, '#FF0000'),
 
 ('TransitType:1', 80, '[
 	{
@@ -427,8 +446,7 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 				"label": "LBL_TRANSIT_TAB_GENERAL_ROAD_LOCATION_TYPE",
 				"enabled": true,
 				"param": "TransitTypeParam:1:11",
-				"selectorOptions": ["Interurbana", "Travesía"],
-				"editable": ["TransitState:3", "TransitState:9"]
+				"selectorOptions": ["Interurbana", "Travesía"]
 			},
 			{
 				"id": 201,
@@ -440,8 +458,7 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 				"label": "LBL_TRANSIT_TAB_GENERAL_ROAD_TYPE",
 				"enabled": true,
 				"param": "TransitTypeParam:1:12",
-				"selectorOptions": ["Autopista", "Autovia", "Convencional buena", "Convencional mala"],
-				"editable": ["TransitState:3", "TransitState:9"]
+				"selectorOptions": ["Autopista", "Autovia", "Convencional buena", "Convencional mala"]
 			},
 			{
 				"id": 202,
@@ -489,8 +506,7 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 				"label": "LBL_TRANSIT_TAB_GENERAL_ROAD_LIMITATION_TYPE",
 				"enabled": true,
 				"param": "TransitTypeParam:1:13",
-				"selectorOptions": ["General", "Específica"],
-				"editable": ["TransitState:3", "TransitState:9"]
+				"selectorOptions": ["General", "Específica"]
 			},
 			{
 				"id": 207,
@@ -501,8 +517,7 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 				"calculatedFieldExpresion": "return fieldValue.find(type => type.transitTypeParam.id === \"TransitTypeParam:1:1\")?.value;", 
 				"label": "LBL_TRANSIT_TAB_GENERAL_INFRACTION_ROAD_SPEED_LIMIT",
 				"enabled": true,
-				"param": "TransitTypeParam:1:1",
-				"editable": ["TransitState:3", "TransitState:9"]
+				"param": "TransitTypeParam:1:1"
 			},
 			{
 				"id": 208,
@@ -600,7 +615,8 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 				"calculatedFieldExpresion": "return fieldValue.find(type => type.transitTypeParam.id === \"TransitTypeParam:1:15\")?.value;", 
 				"label": "LBL_TRANSIT_TAB_GENERAL_INFRACTION_VEHICLE_LIMITATION_SPEED",
 				"enabled": true,
-				"param": "TransitTypeParam:1:15"
+				"param": "TransitTypeParam:1:15",
+				"editable": ["TransitState:3", "TransitState:9"]
 			},
 			{
 				"id": 106,
@@ -650,6 +666,19 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 				"label": "LBL_GRID_FIELD_TRANSIT_VEHICLE_OBSERVATIONS",
 				"enabled": true,
 				"param": "TransitTypeParam:1:18"
+			},
+			{
+				"id": 110,
+				"propertyGroupId": 1,
+				"field": "transitValues",
+				"position": 11,
+				"dataType": "DataType:2",
+				"calculatedFieldExpresion": "return fieldValue.find(type => type.transitTypeParam.id === \"TransitTypeParam:1:20\")?.value;", 
+				"label": "LBL_GRID_FIELD_TRANSIT_FOREIGN_PLATE",
+				"enabled": true,
+				"param": "TransitTypeParam:1:20",
+				"selectorOptions": ["Si", "No"],
+				"editable": ["TransitState:3", "TransitState:9"]
 			}
 		]
 	},	

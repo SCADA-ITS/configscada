@@ -67,6 +67,13 @@ INSERT INTO ui.vo_entities(id, vo_entity_type_id, enabled, visible) VALUES
 ('ExtEntityType:7', 'ExtEntityTypeUI', true, true),
 ('ExtEntityType:8', 'ExtEntityTypeUI', true, true),
 ('ExtEntityType:9', 'ExtEntityTypeUI', true, true),
+('ExtEntityType:10', 'ExtEntityTypeUI', true, true),
+('ExtEntitySubtype:10001', 'ExtEntitySubtypeUI', true, true),
+('ExtEntitySubtype:10002', 'ExtEntitySubtypeUI', true, true),
+('ExtEntitySubtype:10003', 'ExtEntitySubtypeUI', true, true),
+('ExtEntitySubtype:10004', 'ExtEntitySubtypeUI', true, true),
+('ExtEntitySubtype:10005', 'ExtEntitySubtypeUI', true, true),
+('ExtEntitySubtype:10006', 'ExtEntitySubtypeUI', true, true),
 
 ('ExtEntitySubtype:1001', 'ExtEntityTypeUI', true, true),
 ('ExtEntitySubtype:1002', 'ExtEntityTypeUI', true, true),
@@ -144,6 +151,7 @@ INSERT INTO ui.vo_entities(id, vo_entity_type_id, enabled, visible) VALUES
 ('TransitState:10', 'TransitStateUI', true, true),
 ('TransitState:11', 'TransitStateUI', true, true),
 ('TransitState:12', 'TransitStateUI', true, true),
+('TransitState:13', 'TransitStateUI', true, true),
 
 ('TransitType:1', 'TransitTypeUI', true, true);
 

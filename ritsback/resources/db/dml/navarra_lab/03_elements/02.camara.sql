@@ -46,7 +46,8 @@ INSERT INTO conf.elements (element_type_id, element_subtype_id, element_id, loca
 (2, NULL, 43, 0430002, NULL, NULL, 'TV9.1 PA-30', 'TV9.1 PA-30', NULL, NULL, NULL, NULL, true, true, false, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (2, NULL, 44, 0440002, NULL, NULL, 'TV9.2 PA-30', 'TV9.2 PA-30', NULL, NULL, NULL, NULL, true, true, false, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (2, NULL, 45, 0450002, NULL, NULL, 'TV00 PK 6+930', 'TV00 PK 6+930', NULL, NULL, NULL, NULL, true, true, false, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-(2, NULL, 46, 0460002, NULL, NULL, 'TV09B PK 40+380', 'TV09B PK 40+380', NULL, NULL, NULL, NULL, true, true, false, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+(2, NULL, 46, 0460002, NULL, NULL, 'TV09B PK 40+380', 'TV09B PK 40+380', NULL, NULL, NULL, NULL, true, true, false, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(2, NULL, 47, 460005, NULL, NULL, 'TV03 - A21', 'TV03 - A21', NULL, NULL, NULL, NULL, true, true, NULL, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 INSERT INTO conf.element_values (element_type_id, element_type_param_id, param_type_id, element_id, element_value_state_id, value, enabled, visible, created_at, updated_at) VALUES
 (2, 1, 1, 1, NULL, 'Hikvision', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP), 
@@ -352,4 +353,5 @@ INSERT INTO conf.element_io_controller_modules (element_type_id, element_id, mod
 (2, 43, 6, 1, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (2, 44, 6, 1, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (2, 45, 6, 1, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-(2, 46, 6, 1, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+(2, 46, 6, 1, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(2, 47, 6, 1, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
