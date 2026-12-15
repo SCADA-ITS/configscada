@@ -1,0 +1,31 @@
+INSERT INTO conf.elements (element_type_id, element_subtype_id, element_id, location_id, alias, description, enabled, visible, alert, alarm_count, created_at, updated_at) VALUES
+(4, NULL, 1, 10004, 'CAF01', 'Sección ETD · Existente · DGT', true, true, false, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, NULL, 2, 20004, 'CAF02', 'Sección ETD · Existente · DGT', true, true, false, 0, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO conf.element_values (element_type_id, element_type_param_id, param_type_id, element_id, value, enabled, visible, created_at, updated_at) VALUES
+(4, 1, 1, 1, 'true', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 2, 1, 1, 'false', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 3, 1, 1, '0', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 4, 1, 1, 'false', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 5, 1, 1, 'false', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 6, 1, 1, '[60,80,100]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 10, 1, 1, '0.267', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 80, 1, 1, '[1]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 81, 1, 1, '[2]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 82, 1, 1, '[3]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 83, 1, 1, '[4]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 100, 1, 1, '[1]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 101, 1, 1, '[2]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 1, 1, 2, 'true', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 2, 1, 2, 'false', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 3, 1, 2, '0', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 4, 1, 2, 'false', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 5, 1, 2, 'false', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 6, 1, 2, '[60,80,100]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 10, 1, 2, '0.752', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 80, 1, 2, '[1]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 81, 1, 2, '[2]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 82, 1, 2, '[3]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 83, 1, 2, '[4]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 100, 1, 2, '[1]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 101, 1, 2, '[2]', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

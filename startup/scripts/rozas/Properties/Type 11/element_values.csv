@@ -1,0 +1,9 @@
+item;element_subtype;alias;description;location_id;enabled;road;stretchs;param1_brand;pk;sentido
+1;2;SOS01;Poste SOS · Existente · Modbus;10011;true;Calle Real;Las Rozas;Himel;0+267;Auditorio
+2;2;SOS02;Poste SOS · Existente · Modbus;20011;true;Calle Real;Las Rozas;Himel;0+427;Auditorio
+3;2;SOS03;Poste SOS · Existente · Modbus;30011;true;Calle Real;Las Rozas;Himel;0+592;Auditorio
+4;2;SOS04;Poste SOS · Existente · Modbus;40011;true;Calle Real;Las Rozas;Himel;0+752;Auditorio
+5;2;SOS01';Poste SOS · Existente · Modbus;50011;true;Calle Real;Las Rozas;Himel;0+267;Majadahonda
+6;2;SOS02';Poste SOS · Existente · Modbus;60011;true;Calle Real;Las Rozas;Himel;0+427;Majadahonda
+7;2;SOS03';Poste SOS · Existente · Modbus;70011;true;Calle Real;Las Rozas;Himel;0+592;Majadahonda
+8;2;SOS04';Poste SOS · Existente · Modbus;80011;true;Calle Real;Las Rozas;Himel;0+752;Majadahonda

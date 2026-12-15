@@ -1,0 +1,12 @@
+item;element_subtype;alias;description;location_id;enabled;road;stretchs;pk;sentido
+1;1;VEN01;Ventilador · Jetfan · Existente · Modbus;10009;true;Calle Real;Las Rozas;0+180;Auditorio
+2;1;VEN02;Ventilador · Jetfan · Existente · Modbus;20009;true;Calle Real;Las Rozas;0+180;Majadahonda
+3;1;VEN03;Ventilador · Jetfan · Existente · Modbus;30009;true;Calle Real;Las Rozas;0+255;Auditorio
+4;1;VEN04;Ventilador · Jetfan · Existente · Modbus;40009;true;Calle Real;Las Rozas;0+255;Majadahonda
+5;1;VEN05;Ventilador · Jetfan · Existente · Modbus;50009;true;Calle Real;Las Rozas;0+455;Auditorio
+6;1;VEN06;Ventilador · Jetfan · Existente · Modbus;60009;true;Calle Real;Las Rozas;0+455;Majadahonda
+7;1;VEN07;Ventilador · Jetfan · Existente · Modbus;70009;true;Calle Real;Las Rozas;0+820;Auditorio
+8;1;VEN08;Ventilador · Jetfan · Existente · Modbus;80009;true;Calle Real;Las Rozas;0+820;Majadahonda
+9;1;VEN09;Ventilador · Jetfan · Existente · Modbus;90009;true;Calle Real;Las Rozas;0+490;Majadahonda
+10;3;VEN10;Ventilador · Axial · Existente · Modbus;100009;true;Calle Real;Las Rozas;0+490;Auditorio
+11;3;VEN11;Ventilador · Axial · Existente · Modbus;110009;true;Calle Real;Las Rozas;0+490;Majadahonda

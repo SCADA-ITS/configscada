@@ -1,0 +1,5 @@
+item;element_subtype;alias;description;location_id;enabled;road;stretchs;param2_order;pk;sentido
+1;;DET-1;Detector espiras · Existente · DGT;10003;true;Calle Real;Las Rozas;1;0+267;Majadahonda
+2;;DET-2;Detector espiras · Existente · DGT;20003;true;Calle Real;Las Rozas;1;0+752;Majadahonda
+3;;DET-3;Detector espiras · Existente · DGT;30003;true;Calle Real;Las Rozas;2;0+752;Auditorio
+4;;DET-4;Detector espiras · Existente · DGT;40003;true;Calle Real;Las Rozas;2;0+267;Auditorio

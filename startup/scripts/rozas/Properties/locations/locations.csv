@@ -1,0 +1,60 @@
+location_id;alias;lane;stretch_id;position
+10001;Calle Real · PK 0+924 · MET;;1;1
+10002;Calle Real · PK 0+37 · Majadahonda · CTV01;;1;1
+20002;Calle Real · PK 0+137 · Auditorio · CTV02;;1;1
+30002;Calle Real · PK 0+267 · Auditorio · CTV03;;1;1
+40002;Calle Real · PK 0+427 · Auditorio · CTV04;;1;1
+50002;Calle Real · PK 0+592 · Auditorio · CTV05;;1;1
+60002;Calle Real · PK 0+752 · Auditorio · CTV06;;1;1
+70002;Calle Real · PK 0+934 · Auditorio · CTV07;;1;1
+10013;Calle Real · PK 0+87 · Majadahonda · SMF01;;1;1
+20013;Calle Real · PK 0+374 · Auditorio · SMF02;;1;1
+30013;Calle Real · PK 0+387 · Majadahonda · SMF03;;1;1
+40013;Calle Real · PK 0+624 · Auditorio · SMF04;;1;1
+50013;Calle Real · PK 0+637 · Majadahonda · SMF05;;1;1
+60013;Calle Real · PK 0+924 · Auditorio · SMF06;;1;1
+10021;Calle Real · PK 0+417 · Auditorio · OPA01;;1;1
+20021;Calle Real · PK 0+742 · Auditorio · OPA02;;1;1
+10018;Calle Real · PK 0+305 · ANM01;;1;1
+20018;Calle Real · PK 0+468 · ANM02;;1;1
+30018;Calle Real · PK 0+624 · ANM03;;1;1
+10061;Calle Real · CTINC;;1;1
+10015;Calle Real · WIRES;;1;1
+20015;Calle Real · WIREN;;1;1
+10003;Calle Real · PK 0+267 · Majadahonda · DET-1;1;1;1
+20003;Calle Real · PK 0+752 · Majadahonda · DET-2;1;1;1
+30003;Calle Real · PK 0+752 · Auditorio · DET-3;2;1;1
+40003;Calle Real · PK 0+267 · Auditorio · DET-4;2;1;1
+10004;Calle Real · PK 0+267 · CAF01;;1;1
+20004;Calle Real · PK 0+752 · CAF02;;1;1
+10051;Calle Real · PK 0+267 · ETD-1;;1;1
+20051;Calle Real · PK 0+752 · ETD-2;;1;1
+10071;Calle Real · PK 0+37 · Majadahonda · PMV01;;1;1
+20071;Calle Real · PK 0+974 · Auditorio · PMV02;;1;1
+10011;Calle Real · PK 0+267 · Auditorio · SOS01;;1;1
+20011;Calle Real · PK 0+427 · Auditorio · SOS02;;1;1
+30011;Calle Real · PK 0+592 · Auditorio · SOS03;;1;1
+40011;Calle Real · PK 0+752 · Auditorio · SOS04;;1;1
+50011;Calle Real · PK 0+267 · Majadahonda · SOS01';;1;1
+60011;Calle Real · PK 0+427 · Majadahonda · SOS02';;1;1
+70011;Calle Real · PK 0+592 · Majadahonda · SOS03';;1;1
+80011;Calle Real · PK 0+752 · Majadahonda · SOS04';;1;1
+10005;Calle Real · CM;;1;1
+10009;Calle Real · PK 0+180 · Auditorio · VEN01;;1;1
+20009;Calle Real · PK 0+180 · Majadahonda · VEN02;;1;1
+30009;Calle Real · PK 0+255 · Auditorio · VEN03;;1;1
+40009;Calle Real · PK 0+255 · Majadahonda · VEN04;;1;1
+50009;Calle Real · PK 0+455 · Auditorio · VEN05;;1;1
+60009;Calle Real · PK 0+455 · Majadahonda · VEN06;;1;1
+70009;Calle Real · PK 0+820 · Auditorio · VEN07;;1;1
+80009;Calle Real · PK 0+820 · Majadahonda · VEN08;;1;1
+90009;Calle Real · PK 0+490 · Majadahonda · VEN09;;1;1
+100009;Calle Real · PK 0+490 · Auditorio · VEN10;;1;1
+110009;Calle Real · PK 0+490 · Majadahonda · VEN11;;1;1
+10073;Calle Real · ILU-PERM;;1;1
+20073;Calle Real · ILU-B;;1;1
+30073;Calle Real · ILU-A;;1;1
+10065;Calle Real · SAI;;1;1
+10016;Calle Real · Zona1;;1;1
+20016;Calle Real · Zona2;;1;1
+30016;Calle Real · Zona1+2;;1;1

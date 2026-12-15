@@ -1,0 +1,3 @@
+item;element_subtype;alias;description;location_id;enabled;road;stretchs;param1_brand;param2_model;pk;sentido
+1;;ETD-1;ETD · Existente · DGT;10051;true;Calle Real;Las Rozas;EYP SCAP;ETD 2K4;0+267;
+2;;ETD-2;ETD · Existente · DGT;20051;true;Calle Real;Las Rozas;EYP SCAP;ETD 2K4;0+752;

@@ -1,0 +1,4 @@
+item;element_subtype;alias;description;location_id;enabled;road;stretchs;pk;sentido
+1;;Zona1;Zona de megafonía;10016;true;Calle Real;Las Rozas;;
+2;;Zona2;Zona de megafonía;20016;true;Calle Real;Las Rozas;;
+3;;Zona1+2;Zona de megafonía;30016;true;Calle Real;Las Rozas;;

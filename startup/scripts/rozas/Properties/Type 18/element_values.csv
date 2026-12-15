@@ -1,0 +1,4 @@
+item;element_subtype;alias;description;location_id;enabled;road;stretchs;param1_brand;param2_model;pk;sentido
+1;;ANM01;Anemómetro · Interior · Existente · Modbus;10018;true;Calle Real;Las Rozas;Lambrecht;WL1468;0+305;
+2;;ANM02;Anemómetro · Interior · Existente · Modbus;20018;true;Calle Real;Las Rozas;Lambrecht;WL1468;0+468;
+3;;ANM03;Anemómetro · Interior · Existente · Modbus;30018;true;Calle Real;Las Rozas;Lambrecht;WL1468;0+624;

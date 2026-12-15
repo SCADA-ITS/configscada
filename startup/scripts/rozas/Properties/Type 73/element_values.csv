@@ -1,0 +1,4 @@
+item;element_subtype;alias;description;location_id;enabled;road;stretchs;pk;sentido
+1;;ILU-PERM;Grupo iluminación · Existente · Modbus;10073;true;Calle Real;Las Rozas;;
+2;;ILU-B;Grupo iluminación · Existente · Modbus;20073;true;Calle Real;Las Rozas;;
+3;;ILU-A;Grupo iluminación · Existente · Modbus;30073;true;Calle Real;Las Rozas;;

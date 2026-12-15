@@ -1,0 +1,7 @@
+item;element_subtype;alias;description;location_id;enabled;road;stretchs;param1_brand;pk;sentido
+1;2;SMF01;Semáforo · RAV · Existente · Modbus;10013;true;Calle Real;Las Rozas;Alitrafic;0+87;Majadahonda
+2;1;SMF02;Semáforo · RAV · Existente · Modbus;20013;true;Calle Real;Las Rozas;Alitrafic;0+374;Auditorio
+3;1;SMF03;Semáforo · RAV · Existente · Modbus;30013;true;Calle Real;Las Rozas;Alitrafic;0+387;Majadahonda
+4;1;SMF04;Semáforo · RAV · Existente · Modbus;40013;true;Calle Real;Las Rozas;Alitrafic;0+624;Auditorio
+5;1;SMF05;Semáforo · RAV · Existente · Modbus;50013;true;Calle Real;Las Rozas;Alitrafic;0+637;Majadahonda
+6;2;SMF06;Semáforo · RAV · Existente · Modbus;60013;true;Calle Real;Las Rozas;Alitrafic;0+924;Auditorio

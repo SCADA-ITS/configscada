@@ -1,0 +1,8 @@
+item;element_subtype;alias;description;location_id;enabled;road;stretchs;param1_brand;param2_model;pk;sentido
+1;3;CTV01;Cámara · Móvil · Existente · Analógico;10002;true;Calle Real;Las Rozas;Plettac;FAC741;0+37;Majadahonda
+2;1;CTV02;Cámara · Fija · Existente · Analógico;20002;true;Calle Real;Las Rozas;Plettac;FAC741;0+137;Auditorio
+3;1;CTV03;Cámara · Fija · Existente · Analógico;30002;true;Calle Real;Las Rozas;Plettac;FAC741;0+267;Auditorio
+4;1;CTV04;Cámara · Fija · Existente · Analógico;40002;true;Calle Real;Las Rozas;Plettac;FAC741;0+427;Auditorio
+5;1;CTV05;Cámara · Fija · Existente · Analógico;50002;true;Calle Real;Las Rozas;Plettac;FAC741;0+592;Auditorio
+6;1;CTV06;Cámara · Fija · Existente · Analógico;60002;true;Calle Real;Las Rozas;Plettac;FAC741;0+752;Auditorio
+7;3;CTV07;Cámara · Móvil · Existente · Analógico;70002;true;Calle Real;Las Rozas;Plettac;FAC741;0+934;Auditorio
