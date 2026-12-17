@@ -20,6 +20,7 @@ INSERT INTO ui.modules(id, module_type_id, "name", description, default_view_typ
 
 (1950, 9, 'c4_ext_entities_with_values', 'c4_ext_entities_with_values', 1, null, 'modules/backOffice/backOfficeModule.js', 'getView', 'loadData', NULL, NULL, true, true, NULL),
 (1951, 9, 'e112_ext_entities_with_values', 'e112_ext_entities_with_values', 1, null, 'modules/backOffice/backOfficeModule.js', 'getView', 'loadData', NULL, NULL, true, true, NULL),
+(1952, 9, 'audenasa_all_ext_entities_with_values', 'audenasa_all_ext_entities_with_values', 1, NULL, 'modules/backOffice/backOfficeModule.js', 'getView', 'loadData', NULL, NULL, true, true, NULL),
 (7001, 9, '112 - Resources', '112 - Resources', 2, null, 'modules/backOffice/backOfficeModule.js', 'getView', 'loadData', NULL, NULL, true, true, NULL),
 (7002, 9, '112 - Vehicles', '112 - Vehicles', 2, null, 'modules/backOffice/backOfficeModule.js', 'getView', 'loadData', NULL, NULL, true, true, NULL),
 

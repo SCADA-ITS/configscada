@@ -82,6 +82,19 @@ INSERT INTO master.i18n_labels (locale_code,module_id,"label","translation",crea
 
 
 --es_ES
+('es_ES', 1, 'LBL_ELEMENT_TYPE_PARAM_FIXED_RADAR_CORRECTION_FACTOR',
+     'Factor de corrección para radar fijo', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('es_ES', 1, 'LBL_ELEMENT_TYPE_PARAM_FIXED_RADAR_CORRECTION_FACTOR_DESC',
+     'Factor de corrección aplicado a radares fijos', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('es_ES', 1, 'LBL_ELEMENT_TYPE_PARAM_MOBILE_RADAR_CORRECTION_FACTOR',
+     'Factor de corrección para radar móvil', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('es_ES', 1, 'LBL_ELEMENT_TYPE_PARAM_MOBILE_RADAR_CORRECTION_FACTOR_DESC',
+     'Factor de corrección aplicado a radares móviles', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('es_ES', 1, 'LBL_ELEMENT_TYPE_PARAM_SECTION_RADAR_CORRECTION_FACTOR',
+     'Factor de corrección para radar de tramo', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('es_ES', 1, 'LBL_ELEMENT_TYPE_PARAM_SECTION_RADAR_CORRECTION_FACTOR_DESC',
+     'Factor de corrección aplicado a radares de tramo', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+
 	--ElementType:1
 	('es_ES',1,'LBL_ELEMENT_TYPE_PARAM_SURFACE_TEMPERATURE','Temperatura superficie',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 	('es_ES',1,'LBL_ELEMENT_TYPE_PARAM_SURFACE_TEMPERATURE_DESC','Temperatura superficie',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),	

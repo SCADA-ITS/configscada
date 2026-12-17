@@ -791,7 +791,22 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 			"messagePrefix": "Motivo de rechazo: "
 		}
 	}
-]');
+]'),
+('ExtEntityType:10',63,'audenasa_tree_violet.png'),
+    ('ExtEntityType:10',64,'["ExtEntityTypeParam:10:5","ExtEntityTypeParam:10:10","ExtEntityTypeParam:10:1","ExtEntityTypeParam:10:4","ExtEntityTypeParam:10:9"]'),
+    ('ExtEntityType:10',65,'#d96e6e'),
+    ('ExtEntitySubtype:10001',66,'audenasa_tree_accidente_violet.png'),
+    ('ExtEntitySubtype:10001',70,'audenasa_accidente_violet.png'),
+    ('ExtEntitySubtype:10002',66,'audenasa_tree_animal_violet.png'),
+    ('ExtEntitySubtype:10002',70,'audenasa_animal_violet.png'),
+    ('ExtEntitySubtype:10003',66,'audenasa_tree_vertido_violet.png'),
+    ('ExtEntitySubtype:10003',70,'audenasa_vertido_violet.png'),
+    ('ExtEntitySubtype:10004',66,'audenasa_tree_objeto_violet.png'),
+    ('ExtEntitySubtype:10004',70,'audenasa_objeto_violet.png'),
+    ('ExtEntitySubtype:10005',66,'audenasa_tree_vehiculo_parado_violet.png'),
+    ('ExtEntitySubtype:10005',70,'audenasa_vehiculo_parado_violet.png'),
+    ('ExtEntitySubtype:10006',66,'audenasa_tree_obra_violet.png'),
+    ('ExtEntitySubtype:10006',70,'audenasa_obra_violet.png');
 
 UPDATE ui.vo_entity_values set value = '#C8C8C8' where vo_entity_id = 'ImsIncidentLevel:1' and vo_entity_field_id = 10;
 UPDATE ui.vo_entity_values set value = '#C800FF' where vo_entity_id = 'ImsIncidentLevel:2' and vo_entity_field_id = 10;

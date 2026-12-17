@@ -182,7 +182,13 @@ BEGIN
 				reporting_bo.waze_traffic_jam_ext_entities_with_values
 			ORDER BY fecha_publicacion DESC
 			FETCH FIRST 1000 ROWS ONLY'
-			, 4006, '{"mapLauncherModuleAction": 200006, "mapLauncherModuleActionViewType": 1, "autorefresh": 300, "autorefreshMin": 60}');			
+			, 4006, '{"mapLauncherModuleAction": 200006, "mapLauncherModuleActionViewType": 1, "autorefresh": 300, "autorefreshMin": 60}'),
+        (7, 'audenasa_all_ext_entities_with_values', 'LBL_EXT_ENTITY_AUDENASA', 'LBL_EXT_ENTITY_AUDENASA_SINGULAR', 'LBL_EXT_ENTITY_AUDENASA_DESCRIPTION', NULL, false, false,
+            'SELECT id, ext_entity_id, fecha_actualizacion, fecha_inicio, tipo_evento, titulo, carretera, localizacion, afecciones, pk_inicio, metros_inicio, sentido_inicio, pk_fin, metros_fin, sentido_fin, estado, latitud, longitud
+             FROM reporting_bo.audenasa_ext_entities_with_values
+             ORDER BY fecha_inicio DESC NULLS LAST, fecha_actualizacion DESC
+             FETCH FIRST 1000 ROWS ONLY',
+            4007, '{"mapLauncherModuleAction": 200006, "mapLauncherModuleActionViewType": 1, "autorefresh": 300, "autorefreshMin": 60}');			
 			
 	INSERT INTO reporting_bo.sg_metadata_columns (id, sg_metadata_table_id, column_name, "label", label_description, needs_translation, metadata, ref_view_column_id) VALUES
 		(0101, 1, 'id', 'LBL_EXT_ENTITY_C4_COLUMN_ID', NULL, true, '{"position": 1, "editable": false, "refName": true}', NULL),
@@ -258,6 +264,24 @@ BEGIN
 		(0813, 6, 'fecha_finalizacion', 'fecha_finalizacion', NULL, true, '{"position": 13, "editable": false}', NULL),
 		(0814, 6, 'latitud', 'latitud', NULL, true, '{"position": 14, "editable": false}', NULL),
 		(0815, 6, 'longitud', 'longitud', NULL, true, '{"position": 15, "editable": false}', NULL),
-		(0816, 6, 'ext_entity_id', NULL, NULL, false, '{ "mappableFieldId": true, "tableVisible": false, "formVisible": false, "searchVisible": false }', NULL);
+		(0816, 6, 'ext_entity_id', NULL, NULL, false, '{ "mappableFieldId": true, "tableVisible": false, "formVisible": false, "searchVisible": false }', NULL),
+        (0901, 7, 'id', 'ID', 'Identificador interno', false, '{"position": 1, "editable": false, "refName": true}', NULL),
+        (0902, 7, 'fecha_inicio', 'Fecha de inicio', 'Fecha de inicio de la incidencia', false, '{"position": 2, "editable": false}', NULL),
+        (0903, 7, 'tipo_evento', 'Tipo de evento', 'Tipo de incidencia recibida', false, '{"position": 3, "editable": false}', NULL),
+        (0904, 7, 'titulo', 'Título', 'Nombre resumido de la incidencia', false, '{"position": 4, "editable": false}', NULL),
+        (0905, 7, 'carretera', 'Carretera', 'Carretera afectada', false, '{"position": 5, "editable": false}', NULL),
+        (0906, 7, 'localizacion', 'Localización', 'Descripción de la localización', false, '{"position": 6, "editable": false}', NULL),
+        (0907, 7, 'afecciones', 'Afecciones', 'Afecciones comunicadas', false, '{"position": 7, "editable": false}', NULL),
+        (0908, 7, 'pk_inicio', 'PK inicio', 'Punto kilométrico inicial', false, '{"position": 8, "editable": false}', NULL),
+        (0909, 7, 'metros_inicio', 'Metros inicio', 'Metros del punto kilométrico inicial', false, '{"position": 9, "editable": false}', NULL),
+        (0910, 7, 'sentido_inicio', 'Sentido inicio', 'Sentido en el punto inicial', false, '{"position": 10, "editable": false}', NULL),
+        (0911, 7, 'pk_fin', 'PK fin', 'Punto kilométrico final', false, '{"position": 11, "editable": false}', NULL),
+        (0912, 7, 'metros_fin', 'Metros fin', 'Metros del punto kilométrico final', false, '{"position": 12, "editable": false}', NULL),
+        (0913, 7, 'sentido_fin', 'Sentido fin', 'Sentido en el punto final', false, '{"position": 13, "editable": false}', NULL),
+        (0914, 7, 'estado', 'Estado', 'Estado actual', false, '{"position": 14, "editable": false}', NULL),
+        (0915, 7, 'fecha_actualizacion', 'Fecha de actualización', 'Última actualización recibida', false, '{"position": 15, "editable": false}', NULL),
+        (0916, 7, 'latitud', 'Latitud', 'Latitud del inicio', false, '{"position": 16, "editable": false}', NULL),
+        (0917, 7, 'longitud', 'Longitud', 'Longitud del inicio', false, '{"position": 17, "editable": false}', NULL),
+        (0918, 7, 'ext_entity_id', NULL, NULL, false, '{ "mappableFieldId": true, "tableVisible": false, "formVisible": false, "searchVisible": false }', NULL));
   END IF;
 END $$;

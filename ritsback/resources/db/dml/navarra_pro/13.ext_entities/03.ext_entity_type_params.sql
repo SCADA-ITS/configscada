@@ -47,4 +47,18 @@ INSERT INTO static.ext_entity_type_params (ext_entity_type_id, ext_entity_type_p
 (8, 9, null, 'street', 'Street', 'LBL_EXT_ENTITY_TYPE_PARAM_STREET', 'LBL_EXT_ENTITY_TYPE_PARAM_STREET_DESC', 2, null, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 
 (9, 1, null, 'length', 'Length of route in meters', 'LBL_EXT_ENTITY_TYPE_PARAM_LENGTH_M', 'LBL_EXT_ENTITY_TYPE_PARAM_LENGTH_M_DESC', 1, null, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-(9, 2, null, 'time', 'Time in seconds it takes to cross the route right now', 'LBL_EXT_ENTITY_TYPE_PARAM_DELAY_S', 'LBL_EXT_ENTITY_TYPE_PARAM_DELAY_S_DESC', 1, null, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+(9, 2, null, 'time', 'Time in seconds it takes to cross the route right now', 'LBL_EXT_ENTITY_TYPE_PARAM_DELAY_S', 'LBL_EXT_ENTITY_TYPE_PARAM_DELAY_S_DESC', 1, null, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(10, 2, NULL, 'fechaInicio', 'Fecha de inicio', 'fechaInicio', 'Fecha de inicio', 4, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    (10, 3, NULL, 'carretera', 'Carretera', 'carretera', 'Carretera', 2, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    (10, 6, NULL, 'ubicacionInicio.metros', 'Metros de inicio', 'ubicacionInicio.metros', 'Metros de inicio', 1, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    (10, 7, NULL, 'ubicacionInicio.latitud', 'Latitud de inicio', 'ubicacionInicio.latitud', 'Latitud de inicio', 3, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    (10, 8, NULL, 'ubicacionInicio.longitud', 'Longitud de inicio', 'ubicacionInicio.longitud', 'Longitud de inicio', 3, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    (10, 11, NULL, 'ubicacionFin.metros', 'Metros de fin', 'ubicacionFin.metros', 'Metros de fin', 1, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    (10, 12, NULL, 'ubicacionFin.latitud', 'Latitud de fin', 'ubicacionFin.latitud', 'Latitud de fin', 3, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    (10, 13, NULL, 'ubicacionFin.longitud', 'Longitud de fin', 'ubicacionFin.longitud', 'Longitud de fin', 3, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    (10, 14, NULL, 'ubicacionFin.sentido', 'Sentido de fin', 'ubicacionFin.sentido', 'Sentido de fin', 2, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    (10, 1, NULL, 'tipoEvento', 'Tipo de evento', 'tipo evento', 'tipo evento', 2, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    (10, 4, NULL, 'afecciones', 'Afecciones', 'afecciones', 'afecciones', 2, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    (10, 5, NULL, 'ubicacionInicio.pk', 'PK de inicio', 'pk inicio', 'pk inicio', 1, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    (10, 9, NULL, 'ubicacionInicio.sentido', 'Sentido de inicio', 'sentido', 'sentido', 2, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    (10, 10, NULL, 'ubicacionFin.pk', 'PK de fin', 'pk fin', 'pk fin', 1, NULL, true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
