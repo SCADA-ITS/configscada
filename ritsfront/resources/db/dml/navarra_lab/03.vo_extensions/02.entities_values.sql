@@ -649,7 +649,8 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 				"calculatedFieldExpresion": "return fieldValue.find(type => type.transitTypeParam.id === \"TransitTypeParam:1:18\")?.value;", 
 				"label": "LBL_GRID_FIELD_TRANSIT_VEHICLE_OBSERVATIONS",
 				"enabled": true,
-				"param": "TransitTypeParam:1:18"
+				"param": "TransitTypeParam:1:18",
+				"textarea": true
 			}
 		]
 	},	
@@ -766,7 +767,8 @@ INSERT INTO ui.vo_entity_values(vo_entity_id, vo_entity_field_id, value) VALUES
 				"calculatedFieldExpresion": "return fieldValue.find(type => type.transitTypeParam.id === \"TransitTypeParam:1:17\")?.value;", 
 				"label": "LBL_GRID_FIELD_TRANSIT_VEHICLE_OBSERVATIONS",
 				"enabled": true,
-				"param": "TransitTypeParam:1:17"
+				"param": "TransitTypeParam:1:17",
+				"textarea": true
 			}
 		]
 	},	
