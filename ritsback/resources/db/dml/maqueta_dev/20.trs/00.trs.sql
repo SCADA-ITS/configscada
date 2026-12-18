@@ -188,7 +188,12 @@ INSERT INTO master.transit_states (transit_state_id,transit_state_code,alias,des
 (5,'PD','Pending dispatch','Pending dispatch','LBL_TRANSIT_STATE_PENDING_DISPATCH','LBL_TRANSIT_STATE_PENDING_DISPATCH_DESC',true,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 (6,'PS','Propose for sanction','Propose for sanction','LBL_TRANSIT_STATE_PROPOSE_FOR_SANCTION','LBL_TRANSIT_STATE_PROPOSE_FOR_SANCTION_DESC',true,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 (7,'DI','Discarded','Discarded','LBL_TRANSIT_STATE_DISCARDED','LBL_TRANSIT_STATE_DISCARDED_DESC',true,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-(8,'AR','Archived','Archived','LBL_TRANSIT_STATE_ARCHIVED','LBL_TRANSIT_STATE_ARCHIVED_DESC',true,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+(8,'AR','Archived','Archived','LBL_TRANSIT_STATE_ARCHIVED','LBL_TRANSIT_STATE_ARCHIVED_DESC',true,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+(9,'FL','Failed','Failed','LBL_TRANSIT_STATE_FAILED','LBL_TRANSIT_STATE_FAILED_DESC',false,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+(10,'CL','Check lists','Check lists','LBL_TRANSIT_STATE_CHECK_LISTS','LBL_TRANSIT_STATE_CHECK_LISTS_DESC',false,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+(11,'WL','White list','White list','LBL_TRANSIT_STATE_WHITE_LIST','LBL_TRANSIT_STATE_WHITE_LIST_DESC',false,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+(12,'BL','Black list','Black list','LBL_TRANSIT_STATE_BLACK_LIST','LBL_TRANSIT_STATE_BLACK_LIST_DESC',false,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+(13,'FR','Fallido reintentable','Fallido reintentable','LBL_TRANSIT_STATE_RETRYABLE_FAILED','LBL_TRANSIT_STATE_RETRYABLE_FAILED_DESC',false,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- static.transit_types
 INSERT INTO static.transit_types (transit_type_id,alias,description,label_alias,label_description,enabled,visible,created_at,updated_at) VALUES
@@ -198,41 +203,55 @@ INSERT INTO static.transit_types (transit_type_id,alias,description,label_alias,
 
 -- static.transit_type_params
 INSERT INTO static.transit_type_params (transit_type_id, transit_type_param_id, data_type_id, transit_type_param_group_id, alias, description, label_alias, label_description, enabled, visible, created_at, updated_at) VALUES
-(1, 1, 2, null, 'Road Speed limit', 'Road Speed limit', 'LBL_TRANSIT_PARAM_ROAD_SPEED_LIMIT', 'LBL_TRANSIT_PARAM_ROAD_SPEED_LIMIT_DESC', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+(1, 1, 2, null, 'Road Speed limit', 'Road Speed limit', 'LBL_TRANSIT_PARAM_ROAD_SPEED_LIMIT', 'LBL_TRANSIT_PARAM_ROAD_SPEED_LIMIT_DESC', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(1, 15, 2, null, 'Vehicle limitation speed', 'Vehicle limitation speed', 'LBL_TRANSIT_PARAM_VEHICLE_LIMITATION_SPEED', 'LBL_TRANSIT_PARAM_VEHICLE_LIMITATION_SPEED_DESC', true, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 	
 -- static.transit_type_state_transitions
-INSERT INTO static.transit_type_state_transitions (transit_type_id,parent_transit_state_id,child_transit_state_id,enabled,visible,created_at,updated_at) VALUES
+INSERT INTO static.transit_type_state_transitions (transit_type_id,parent_transit_state_id,child_transit_state_id,auto,groovy_file,enabled,visible,created_at,updated_at) VALUES
 --RADAR INFRACTION TRANSIT
 --Initial
-(1,1,2,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --OCR
-(1,1,3,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --In Review
-(1,1,4,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Vehicle data
-(1,1,5,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Pending dispatch
-(1,1,7,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
+(1,1,2,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --OCR
+(1,1,3,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --In Review
+(1,1,4,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Vehicle data
+(1,1,5,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Pending dispatch
+(1,1,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
 
 --OCR
-(1,2,3,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --In Review
-(1,2,4,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Vehicle data
-(1,2,5,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Pending dispatch
-(1,2,7,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
+(1,2,3,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --In Review
+(1,2,4,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Vehicle data
+(1,2,5,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Pending dispatch
+(1,2,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
 
 --In Review
-(1,3,2,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --OCR
-(1,3,4,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Vehicle data
-(1,3,5,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Pending dispatch
-(1,3,7,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
+(1,3,2,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --OCR
+(1,3,4,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Vehicle data
+(1,3,5,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Pending dispatch
+(1,3,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
 
 --Vehicle data
-(1,4,2,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --OCR
-(1,4,3,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --In Review
-(1,4,5,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Pending dispatch
-(1,4,7,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
+(1,4,2,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --OCR
+(1,4,3,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --In Review
+(1,4,5,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Pending dispatch
+(1,4,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
 
 --Pending dispatch
-(1,5,6,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Propose for sanction
+(1,5,6,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Propose for sanction
+(1,5,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
+(1,5,9,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Failed (non-retryable)
+(1,5,13,false,null,true,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Retryable failed
 
 --Propose for sanction
-(1,6,8,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP); --Archived
+(1,6,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
+(1,6,8,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Archived
+(1,6,9,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Failed (non-retryable)
+(1,6,13,false,null,true,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Retryable failed
+
+--Failed (non-retryable)
+(1,9,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
+
+--Retryable failed
+(1,13,3,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --In Review
+(1,13,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP); --Discarded
 	
 -- static.vehicle_classes 
 INSERT INTO static.vehicle_classes (vehicle_class_id,alias,label_alias,enabled,visible,created_at,updated_at) VALUES
@@ -367,8 +386,13 @@ END $$;
 -- 	          and table_name =  'transit_vehicle_values'
 --    ) THEN
 --		-- rt.transit_values	 
---		INSERT INTO rt.transit_values (transit_id, transit_type_id, transit_type_param_id, value, visible, created_at, updated_at) VALUES
---			(3, 1, 1, 'Valor transito 1', true, '2025-02-06 10:20:24.583+01','2025-02-06 10:20:24.583+01');
+	INSERT INTO rt.transit_values (transit_id, transit_type_id, transit_type_param_id, value, visible, created_at, updated_at) VALUES
+			(1739893658868, 1, 1, '80', true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+			(1739893658868, 1, 15, '70', true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+			(1739893658864, 1, 1, '100', true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+			(1739893658864, 1, 15, '90', true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+			(1739893658872, 1, 1, '50', true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+			(1739893658872, 1, 15, '50', true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 --    END IF;
 --
 --END $$;
