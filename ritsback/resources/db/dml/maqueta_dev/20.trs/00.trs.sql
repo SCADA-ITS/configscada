@@ -250,7 +250,7 @@ INSERT INTO static.transit_type_state_transitions (transit_type_id,parent_transi
 (1,9,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --Discarded
 
 --Retryable failed
-(1,13,3,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --In Review
+(1,13,3,false,'clearDossierCode.groovy',true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP), --In Review
 (1,13,7,false,null,true,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP); --Discarded
 	
 -- static.vehicle_classes 
