@@ -33,6 +33,7 @@ INSERT INTO ui.grid_option_values(grid_id, grid_option_id, value) VALUES
 (0171, 26, 'true');
 
 INSERT INTO ui.grid_field_icons(grid_field_id, icon, value, show_value, badge_color, avatar, enabled, label_value) VALUES
+(01710007, './img/pictograms/5.bmp', '5', false, false, false, true, 'Gráfico principal'),
 (01710007, './img/pictograms/11.bmp',  '11',  false, false, false, true, 'Gráfico principal'), 
 (01710007, './img/pictograms/12.bmp',  '12',  false, false, false, true, 'Gráfico principal'),
 (01710007, './img/pictograms/13.bmp',  '13',  false, false, false, true, 'Gráfico principal'),
@@ -213,6 +214,7 @@ INSERT INTO ui.grid_field_icons(grid_field_id, icon, value, show_value, badge_co
 (01710007, './img/pictograms/188.bmp', '188', false, false, false, true, 'Gráfico principal'),
 (01710007, './img/pictograms/189.bmp', '189', false, false, false, true, 'Gráfico principal'),
 
+(01710009, './img/pictograms/5.bmp', '5', false, false, false, true, 'Gráfico principal'),
 (01710009, './img/pictograms/11.bmp',  '11',  false, false, false, true, 'Gráfico principal'), 
 (01710009, './img/pictograms/12.bmp',  '12',  false, false, false, true, 'Gráfico principal'),
 (01710009, './img/pictograms/13.bmp',  '13',  false, false, false, true, 'Gráfico principal'),
