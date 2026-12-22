@@ -68,7 +68,7 @@ BEGIN
 			'SELECT 
 				*
 			FROM 
-				reports.vw_pmv_completa 
+				reports.pmv_commands
 			ORDER BY time_stamp desc'
 			, 0171, null);
 			
