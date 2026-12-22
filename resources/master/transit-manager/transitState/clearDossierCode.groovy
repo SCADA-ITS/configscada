@@ -24,7 +24,7 @@ class clearDossierCode {
 			String previousDossierCode = transit.getDossierCode();
 
 			log.info("Clearing dossierCode {} for transit {}", previousDossierCode, transit.getId());
-			transit.setDossierCode(null);
+			transit.setDossierCode("");
 			EntitiesManager.getInstance().updateTransit(transit);
 			EntitiesManager.getInstance().addTransitLog(transit, TransitLogLevel.INFO, transit.getAssignedUserId(),
 					"DossierCode anterior blanqueado para reenvío: " + previousDossierCode);
